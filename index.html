@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LINK | グラデーション×模様のカラーアトリエ</title>
+  <meta name="description" content="1〜3色のグラデーションと模様を組み合わせて偶然の色模様を生み出し、メモを添えてコレクションできるカラーアトリエ。" />
+  <!-- OGP設定 -->
+  <meta property="og:title" content="LINK | グラデーション×模様のカラーアトリエ" />
+  <meta property="og:description" content="1色のマーブルから3色の水玉グラデーションまで。グラデーションの濃淡が生み出す偶然の模様を採集しよう。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://da-hu-da.github.io/link/" />
+  <meta property="og:site_name" content="LINK" />
+  <meta property="og:image" content="https://da-hu-da.github.io/link/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LINK | グラデーション×模様のカラーアトリエ" />
+  <meta name="twitter:description" content="1〜3色のグラデーションと模様を組み合わせて偶然の色模様を生み出し、メモを添えてコレクションできるカラーアトリエ。" />
+  <meta name="twitter:image" content="https://da-hu-da.github.io/link/ogp.png" />
+  <!-- LINK専用インラインSVGファビコン（重なり合う色と輪のリンク意匠） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF8FA3'/%3E%3Cstop offset='52%25' stop-color='%237BDFF2'/%3E%3Cstop offset='100%25' stop-color='%23B2F7EF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23bg)'/%3E%3Ccircle cx='25' cy='32' r='12' fill='none' stroke='%2318181B' stroke-width='4.5'/%3E%3Ccircle cx='39' cy='32' r='12' fill='none' stroke='%23FFFFFF' stroke-width='4.5'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f7f7f5;
+      --card-bg: #ffffff;
+      --ink-main: #18181b;
+      --ink-sub: #71717a;
+      --border-soft: #e4e4e7;
+    }
+
+    body.dark-mode {
+      --bg-base: #0b132b;
+      --card-bg: #152238;
+      --ink-main: #f1f5f9;
+      --ink-sub: #94a3b8;
+      --border-soft: #233554;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ナイトモード時のユーティリティカラー上書き（濃い紺色パレット） */
+    body.dark-mode .bg-white {
+      background-color: #152238 !important;
+    }
+    body.dark-mode .bg-white\/70 {
+      background-color: rgba(21, 34, 56, 0.85) !important;
+    }
+    body.dark-mode .bg-\[\#f7f7f5\],
+    body.dark-mode .bg-\[\#f7f7f5\]\/90 {
+      background-color: rgba(11, 19, 43, 0.92) !important;
+    }
+    body.dark-mode .bg-zinc-50 {
+      background-color: #1c2c4c !important;
+    }
+    body.dark-mode .bg-zinc-100 {
+      background-color: #1c2c4c !important;
+    }
+    body.dark-mode .hover\:bg-zinc-50:hover,
+    body.dark-mode .hover\:bg-zinc-100:hover,
+    body.dark-mode .hover\:bg-zinc-200:hover,
+    body.dark-mode .hover\:bg-zinc-200\/60:hover {
+      background-color: #273c66 !important;
+    }
+    body.dark-mode .border-zinc-100,
+    body.dark-mode .border-zinc-200,
+    body.dark-mode .border-zinc-200\/70,
+    body.dark-mode .border-zinc-200\/80,
+    body.dark-mode .border-zinc-200\/90 {
+      border-color: #263a5e !important;
+    }
+    body.dark-mode .text-zinc-900,
+    body.dark-mode .text-zinc-800 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .text-zinc-700,
+    body.dark-mode .text-zinc-600 {
+      color: #cbd5e1 !important;
+    }
+    body.dark-mode .text-zinc-500,
+    body.dark-mode .text-zinc-400 {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .bg-zinc-900 {
+      background-color: #e2e8f0 !important;
+      color: #0b132b !important;
+    }
+    body.dark-mode .bg-zinc-900.text-white,
+    body.dark-mode .bg-zinc-900 span {
+      color: #0b132b !important;
+    }
+    body.dark-mode .hover\:bg-zinc-800:hover {
+      background-color: #cbd5e1 !important;
+    }
+    body.dark-mode .lock-toggle.bg-amber-100\/80 {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+      color: #fcd34d !important;
+    }
+
+    .font-mono-code {
+      font-family: 'Inter', monospace;
+    }
+
+    /* 画面遷移管理：矢印の方向にスライドするアニメーション付き画面切替 */
+    .screen-view {
+      display: none;
+      min-height: 100dvh;
+    }
+
+    .screen-view.active {
+      display: flex;
+    }
+
+    @keyframes slideInFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(48px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-48px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-from-right {
+      animation: slideInFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide-from-left {
+      animation: slideInFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* タイトル画面の背景アニメーション */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .animate-float-card {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* ボタンの触覚的な押し心地 */
+    .btn-tactile {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .btn-tactile:hover {
+      transform: translateY(-1px);
+    }
+    .btn-tactile:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a1a1aa;
+    }
+
+    /* キャンバス表示領域 */
+    .art-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: min(62vw, 420px);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 1024px) {
+      .art-canvas-wrap {
+        max-height: 460px;
+      }
+    }
+
+    /* トースト通知アニメーション */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+
+    /* スマホ入力中のフローティング色プレビュー */
+    #mobile-floating-preview {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-zinc-900 selection:text-white">
+
+  <!-- スマホ入力時のフローティング色・模様プレビュー（キーボード表示中の残りスペース上部に配置） -->
+  <div id="mobile-floating-preview" class="fixed top-2 right-2 z-[70] hidden lg:hidden items-center gap-2.5 p-2 pr-3 rounded-2xl bg-white/95 backdrop-blur-md border border-zinc-200 shadow-xl pointer-events-none">
+    <canvas id="mobile-floating-canvas" width="160" height="160" class="w-12 h-12 rounded-xl border border-black/10 shrink-0 block"></canvas>
+    <div class="min-w-0">
+      <span class="text-[10px] font-bold text-zinc-400 block leading-tight">作成中の色・模様</span>
+      <div id="mobile-floating-swatches" class="flex items-center gap-1 mt-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. タイトル画面 (Title Screen)
+       ========================================================= -->
+  <section id="title-screen" class="screen-view active flex-col items-center justify-between px-4 py-6 sm:py-10 relative overflow-hidden">
+    <!-- ヘッダーコントロール -->
+    <header class="w-full max-w-4xl flex items-center justify-end gap-2 z-10">
+      <div class="flex items-center gap-2">
+        <!-- タイトル画面用ナイトモード切替 -->
+        <button id="btn-title-theme" class="btn-tactile p-2 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer" title="ナイトモードの切り替え" aria-label="ナイトモードの切り替え">
+          <svg class="icon-theme-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+          <svg class="icon-theme-sun w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+        </button>
+
+        <!-- タイトル画面用サウンドON/OFF -->
+        <button id="btn-title-sound" class="btn-tactile p-2 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer" title="サウンド・BGMの切り替え" aria-label="サウンド・BGMの切り替え">
+          <svg class="icon-sound-on w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/></svg>
+          <svg class="icon-sound-off w-4 h-4 hidden text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/></svg>
+        </button>
+
+        <div id="title-collection-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-zinc-600 shadow-xs">
+          採集済み: <span id="title-saved-count" class="font-mono-code text-zinc-900">0</span> 枚
+        </div>
+      </div>
+    </header>
+
+    <!-- メインヒーロー -->
+    <main class="w-full max-w-2xl flex flex-col items-center text-center my-auto py-6 z-10">
+      <!-- ライブプレビュー装飾カード（色・模様のみ表示） -->
+      <div class="animate-float-card mb-8 p-2.5 bg-white rounded-3xl shadow-xl border border-zinc-200/80">
+        <canvas id="title-preview-canvas" width="240" height="240" class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl block"></canvas>
+      </div>
+
+      <h1 class="text-6xl sm:text-7xl md:text-8xl font-black tracking-widest text-zinc-900 mb-10">
+        LINK
+      </h1>
+
+      <div class="flex flex-col items-center gap-3 w-full max-w-xs justify-center">
+        <button id="btn-start-studio" class="btn-tactile w-full px-8 py-4 rounded-2xl bg-zinc-900 text-white font-bold text-base shadow-lg shadow-zinc-900/20 hover:bg-zinc-800 flex items-center justify-center gap-2.5 cursor-pointer">
+          <span>アトリエ</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </button>
+        <button id="btn-title-collection" class="btn-tactile w-full px-6 py-4 rounded-2xl bg-white text-zinc-800 font-bold text-sm border border-zinc-200 shadow-xs hover:bg-zinc-50 flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>アーカイブを見る</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- フッター余白調整 -->
+    <div class="h-4"></div>
+  </section>
+
+
+  <!-- =========================================================
+       2. アトリエ画面 (Studio / Game Screen)
+       ========================================================= -->
+  <section id="studio-screen" class="screen-view flex-col min-h-dvh">
+    <!-- トップナビゲーションバー -->
+    <header class="sticky top-0 z-30 bg-[#f7f7f5]/90 backdrop-blur-md border-b border-zinc-200/80 px-4 py-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <button id="btn-back-title" class="btn-tactile flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-200/60 text-zinc-700 font-bold text-sm cursor-pointer" title="タイトル画面へ戻る">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+          <span class="font-black tracking-tight text-zinc-900">タイトル</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- ナイトモード切替 -->
+          <button id="btn-toggle-theme" class="btn-tactile p-2.5 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer" title="ナイトモードの切り替え" aria-label="ナイトモードの切り替え">
+            <svg class="icon-theme-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+            <svg class="icon-theme-sun w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+          </button>
+
+          <!-- サウンドON/OFF -->
+          <button id="btn-toggle-sound" class="btn-tactile p-2.5 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer" title="効果音の切り替え" aria-label="効果音の切り替え">
+            <svg class="icon-sound-on w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/></svg>
+            <svg class="icon-sound-off w-4 h-4 hidden text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/></svg>
+          </button>
+
+          <!-- アーカイブボタン -->
+          <button id="btn-open-collection" class="btn-tactile flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-zinc-800 font-bold text-xs sm:text-sm hover:bg-zinc-50 shadow-xs cursor-pointer">
+            <svg class="w-4 h-4 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>アーカイブ</span>
+            <span id="studio-saved-count" class="font-mono-code px-1.5 py-0.5 text-[11px] rounded-full bg-zinc-900 text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- メインワークスペース（PCは左右2カラム、スマホは縦積み） -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+
+      <!-- 左カラム：キャンバス＆メイン生成アクション -->
+      <div class="lg:col-span-6 flex flex-col items-center w-full">
+        <div class="w-full max-w-[460px] bg-white p-3 sm:p-4 rounded-3xl border border-zinc-200/90 shadow-sm">
+          <!-- アートキャンバス -->
+          <div class="art-canvas-wrap bg-zinc-100 mx-auto">
+            <canvas id="main-art-canvas" width="900" height="900" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <!-- メイン生成ボタン＆クイック出力エリア（画面幅に合わせて柔軟に配置） -->
+        <div class="w-full max-w-[460px] mt-3.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <button id="btn-undo-state" disabled class="btn-tactile p-3.5 sm:p-4 rounded-2xl bg-white border border-zinc-200 text-zinc-800 hover:bg-zinc-50 disabled:opacity-40 disabled:pointer-events-none shadow-xs cursor-pointer shrink-0" title="1つ前の状態に戻る" aria-label="1つ前の状態に戻る">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"/></svg>
+          </button>
+          <button id="btn-generate-all" class="btn-tactile flex-1 min-w-[170px] py-3.5 sm:py-4 px-4 sm:px-5 rounded-2xl bg-zinc-900 text-white font-black text-sm sm:text-base md:text-lg shadow-lg shadow-zinc-900/15 hover:bg-zinc-800 flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            <span class="truncate">ランダムに生成する</span>
+          </button>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button id="btn-quick-png" class="btn-tactile flex-1 sm:flex-initial py-3.5 px-4 sm:p-4 rounded-2xl bg-white border border-zinc-200 text-zinc-800 hover:bg-zinc-50 shadow-xs cursor-pointer flex items-center justify-center gap-1.5" title="PNG画像をダウンロード" aria-label="PNG画像をダウンロード">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              <span class="text-xs font-bold sm:hidden">PNG保存</span>
+            </button>
+            <button id="btn-quick-share" class="btn-tactile flex-1 sm:flex-initial py-3.5 px-4 sm:p-4 rounded-2xl bg-white border border-zinc-200 text-zinc-800 hover:bg-zinc-50 shadow-xs cursor-pointer flex items-center justify-center gap-1.5" title="シェア / レシピをコピー" aria-label="シェア / レシピをコピー">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
+              <span class="text-xs font-bold sm:hidden">シェア</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム（スマホ時は下部画面）：レシピ情報・パレット＆模様の調整・メモ保存フォーム -->
+      <div class="lg:col-span-6 flex flex-col gap-5 w-full max-w-[540px] mx-auto lg:max-w-none">
+
+        <!-- 構成要素パネル（パレット＋模様の2ブロック構成・個別固定対応） -->
+        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-zinc-200/90 shadow-xs space-y-4">
+          <!-- レシピ情報ヘッダー -->
+          <div class="pb-3 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-zinc-400 block">現在の組み合わせ</span>
+              <h2 id="recipe-headline" class="text-base sm:text-lg font-black text-zinc-900">3色 × 縦（グラデーション）</h2>
+            </div>
+          </div>
+
+          <!-- パレット（色数＋色＋個別固定：模様の2パラメータと統一構成） -->
+          <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-zinc-800">① パレット（色数・色）</span>
+              <span id="single-color-note" class="text-[11px] text-zinc-400 hidden">※1色は濃淡トーン展開</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- 色数パラメータ -->
+              <div class="bg-white p-2.5 rounded-xl border border-zinc-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-zinc-500">色数</span>
+                  <button id="lock-count-btn" class="lock-toggle flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-bold text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" data-target="count" title="色数を固定/解除">
+                    <svg class="w-3.5 h-3.5 lock-icon-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                    <svg class="w-3.5 h-3.5 lock-icon-closed hidden text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+                    <span>固定</span>
+                  </button>
+                </div>
+                <select id="select-color-count" class="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900 cursor-pointer">
+                  <option value="1">1色</option>
+                  <option value="2">2色</option>
+                  <option value="3">3色</option>
+                </select>
+              </div>
+
+              <!-- 色パラメータ -->
+              <div class="bg-white p-2.5 rounded-xl border border-zinc-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-zinc-500">色</span>
+                  <div class="flex items-center gap-1">
+                    <button id="lock-colors-btn" class="lock-toggle flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-bold text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" data-target="colors" title="色を固定/解除">
+                      <svg class="w-3.5 h-3.5 lock-icon-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                      <svg class="w-3.5 h-3.5 lock-icon-closed hidden text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+                      <span>固定</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="relative">
+                  <button id="btn-fav-colors-toggle" type="button" class="btn-tactile w-full bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold text-zinc-900 flex items-center justify-between gap-1.5 cursor-pointer" title="お気に入りの色から選ぶ" aria-label="お気に入りの色から選ぶ">
+                    <span class="flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+                      <span>色を変更する</span>
+                    </span>
+                    <svg class="w-3.5 h-3.5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+                  </button>
+                  <!-- お気に入りカラー選択プルダウン -->
+                  <div id="fav-colors-dropdown" class="hidden absolute right-0 top-full mt-1.5 w-64 bg-white border border-zinc-200 rounded-2xl shadow-xl p-2.5 z-40">
+                    <div class="flex items-center justify-between px-1.5 pb-1.5 mb-1.5 border-b border-zinc-100">
+                      <span class="text-[11px] font-black text-zinc-700">お気に入りの色</span>
+                      <span id="fav-colors-count" class="text-[10px] font-mono-code text-zinc-400">0件</span>
+                    </div>
+                    <div id="fav-colors-list" class="max-h-56 overflow-y-auto space-y-1">
+                      <!-- JSでお気に入りカラー一覧を描画 -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 構成カラースウォッチ一覧 -->
+            <div id="swatch-container" class="grid grid-cols-3 gap-2 pt-0.5">
+              <!-- JSでスウォッチ編集カードを描画 -->
+            </div>
+          </div>
+
+          <!-- 模様（グラデーション有り/無し＋パターン＋個別固定） -->
+          <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-zinc-800">② 模様（グラデーション有無・パターン）</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- グラデーション有り／無し -->
+              <div class="bg-white p-2.5 rounded-xl border border-zinc-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-zinc-500">グラデーション</span>
+                  <button id="lock-grad-btn" class="lock-toggle flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-bold text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" data-target="grad" title="グラデーション有無を固定/解除">
+                    <svg class="w-3.5 h-3.5 lock-icon-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                    <svg class="w-3.5 h-3.5 lock-icon-closed hidden text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+                    <span>固定</span>
+                  </button>
+                </div>
+                <select id="select-grad-mode" class="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900 cursor-pointer">
+                  <option value="grad">グラデーション有り</option>
+                  <option value="flat">グラデーション無し（フラット）</option>
+                </select>
+              </div>
+
+              <!-- パターン選択 -->
+              <div class="bg-white p-2.5 rounded-xl border border-zinc-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-zinc-500">パターン</span>
+                  <button id="lock-pattern-btn" class="lock-toggle flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-bold text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" data-target="pattern" title="パターンを固定/解除">
+                    <svg class="w-3.5 h-3.5 lock-icon-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                    <svg class="w-3.5 h-3.5 lock-icon-closed hidden text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+                    <span>固定</span>
+                  </button>
+                </div>
+                <select id="select-pattern" class="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900 cursor-pointer">
+                  <!-- JSで動的に選択肢を生成 -->
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 保存＆メモパネル -->
+        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-zinc-200/90 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+            <h3 class="text-sm font-black text-zinc-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+              <span>名前とメモをつけて保存</span>
+            </h3>
+            <span class="text-[11px] font-bold text-zinc-400">※タイトルやメモなしで保存可能、保存後編集可能</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="input-art-title" class="block text-xs font-bold text-zinc-500 mb-1">タイトル / 色名</label>
+              <input id="input-art-title" type="text" maxlength="32" placeholder="例：雨上がりのサイダー、夜更けのマーブル..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm font-bold text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="input-art-memo" class="block text-xs font-bold text-zinc-500">メモ（印象・使い道・アイデアなど）</label>
+              </div>
+              <textarea id="input-art-memo" rows="2" maxlength="160" placeholder="例：夏祭りポスターの背景に使いたい配色。3色の水玉グラデがみずみずしい。" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-800 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 resize-none"></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+              <button id="btn-save-collection" class="btn-tactile flex-1 py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+                <span>アーカイブに保存</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </section>
+
+
+  <!-- =========================================================
+       3. アーカイブモーダル (Archive Modal)
+       ========================================================= -->
+  <div id="collection-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-[#f7f7f5] w-full max-w-4xl max-h-[90dvh] rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden">
+      <!-- モーダルヘッダー -->
+      <div class="bg-white px-5 py-4 border-b border-zinc-200 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-zinc-900 flex items-center gap-2">
+            <span>アーカイブ</span>
+            <span id="modal-total-badge" class="font-mono-code text-xs px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">0</span>
+          </h2>
+          <p class="text-xs text-zinc-500">保存した色・模様の呼び出し、メモ編集、PNGカード書き出しができます</p>
+        </div>
+        <button id="btn-close-collection" class="btn-tactile p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 cursor-pointer" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 検索・フィルターバー -->
+      <div class="bg-white/70 px-5 py-3 border-b border-zinc-200/80 flex flex-col sm:flex-row gap-2.5">
+        <input id="search-collection" type="text" placeholder="タイトル・メモ・模様・色数で検索..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900" />
+        <select id="filter-color-count" class="px-3 py-2 rounded-xl bg-white border border-zinc-200 text-sm font-bold text-zinc-700 focus:outline-none cursor-pointer">
+          <option value="all">すべての色数</option>
+          <option value="1">1色のみ</option>
+          <option value="2">2色のみ</option>
+          <option value="3">3色のみ</option>
+        </select>
+      </div>
+
+      <!-- 保存カード一覧グリッド -->
+      <div id="collection-grid" class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JSで保存カードを描画 -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       4. 保存カード詳細・編集モーダル (Item Detail / Edit Modal)
+       ========================================================= -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="p-4 border-b border-zinc-100 flex items-center justify-between">
+        <span id="detail-recipe-badge" class="text-xs font-black px-2.5 py-1 rounded-lg bg-zinc-900 text-white">3色 × 水玉</span>
+        <button id="btn-close-detail" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-500 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="w-48 h-48 mx-auto rounded-2xl overflow-hidden shadow-md border border-zinc-200">
+          <canvas id="detail-preview-canvas" width="400" height="400" class="w-full h-full block"></canvas>
+        </div>
+
+        <div id="detail-swatches" class="flex flex-wrap justify-center gap-1.5"></div>
+
+        <div>
+          <label class="block text-xs font-bold text-zinc-500 mb-1">タイトル / 色名</label>
+          <input id="detail-edit-title" type="text" maxlength="32" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm font-bold text-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-zinc-500 mb-1">メモ</label>
+          <textarea id="detail-edit-memo" rows="3" maxlength="160" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 resize-none"></textarea>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <!-- 編集・アトリエ操作グループ -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-detail-update" class="btn-tactile py-2.5 px-3 rounded-xl bg-zinc-900 text-white font-bold text-xs cursor-pointer">
+              メモを更新する
+            </button>
+            <button id="btn-detail-load" class="btn-tactile py-2.5 px-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-xs cursor-pointer">
+              アトリエに取り出す
+            </button>
+          </div>
+
+          <!-- 保存・共有グループ（分離配置） -->
+          <div class="pt-2 border-t border-zinc-100 flex flex-col gap-2">
+            <button id="btn-detail-export-png" class="btn-tactile w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              <span>レシピカードPNG保存</span>
+            </button>
+            <button id="btn-detail-share" class="btn-tactile w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-xs border border-sky-200 flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
+              <span>共有する</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-100 flex justify-between items-center">
+          <span id="detail-created-at" class="text-[11px] text-zinc-400 font-mono-code"></span>
+          <button id="btn-detail-delete" class="text-xs font-bold text-rose-600 hover:text-rose-700 px-2 py-1 rounded hover:bg-rose-50 cursor-pointer">
+            削除する
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       5. 共有先一覧モーダル (Share Targets Modal)
+       ========================================================= -->
+  <div id="share-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden flex flex-col">
+      <div class="p-4 border-b border-zinc-100 flex items-center justify-between">
+        <h3 class="text-sm font-black text-zinc-900">共有先を選択</h3>
+        <button id="btn-close-share" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-500 cursor-pointer" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3.5">
+        <!-- プレビュー＆共有テキスト -->
+        <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-zinc-50 border border-zinc-200/80">
+          <canvas id="share-preview-canvas" width="200" height="230" class="w-16 h-18 rounded-xl border border-zinc-200 bg-white shrink-0 block"></canvas>
+          <div class="min-w-0 flex-1">
+            <p id="share-preview-title" class="text-xs font-black text-zinc-900 truncate mb-1">LINK</p>
+            <p class="text-[11px] text-zinc-500 whitespace-pre-line leading-snug">気になる色を探そう。
+『LINK』
+https://da-hu-da.github.io/link/</p>
+          </div>
+        </div>
+
+        <!-- 共有先アプリアイコン一覧 -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <button type="button" id="btn-share-x" class="btn-tactile flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-zinc-100 cursor-pointer">
+            <span class="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center font-black text-base shadow-xs">𝕏</span>
+            <span class="text-[11px] font-bold text-zinc-700">X</span>
+          </button>
+
+          <button type="button" id="btn-share-line" class="btn-tactile flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-zinc-100 cursor-pointer">
+            <span class="w-11 h-11 rounded-2xl bg-[#06C755] text-white flex items-center justify-center font-black text-xs shadow-xs">LINE</span>
+            <span class="text-[11px] font-bold text-zinc-700">LINE</span>
+          </button>
+
+          <button type="button" id="btn-share-fb" class="btn-tactile flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-zinc-100 cursor-pointer">
+            <span class="w-11 h-11 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center font-black text-base shadow-xs">f</span>
+            <span class="text-[11px] font-bold text-zinc-700">Facebook</span>
+          </button>
+
+          <button type="button" id="btn-share-native" class="btn-tactile flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-zinc-100 cursor-pointer">
+            <span class="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
+            </span>
+            <span class="text-[11px] font-bold text-zinc-700">その他アプリ</span>
+          </button>
+        </div>
+
+        <!-- コピー＆画像保存アクション -->
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-100">
+          <button type="button" id="btn-share-copy-text" class="btn-tactile py-2.5 px-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"/></svg>
+            <span>共有文をコピー</span>
+          </button>
+          <button type="button" id="btn-share-download-img" class="btn-tactile py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            <span>画像を保存</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- トースト通知 -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-zinc-900/95 text-white text-xs sm:text-sm font-bold shadow-xl pointer-events-none whitespace-nowrap">
+    通知メッセージ
+  </div>
+
+  <!-- =========================================================
+       JavaScript ロジック
+       ========================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. 定数・マスターデータ定義（色数・模様・調和ロジック）
+      // ---------------------------------------------------------
+      const STORAGE_KEY = 'irogami_collection_v1';
+      const FAV_COLORS_KEY = 'irogami_fav_colors_v1';
+      const SOUND_PREF_KEY = 'irogami_sound_enabled';
+      const THEME_PREF_KEY = 'irogami_dark_mode';
+      const SHARE_URL = 'https://da-hu-da.github.io/link/';
+
+      const PATTERNS = [
+        // グラデーション有り（10種類）
+        { id: 'v_grad', label: '縦', short: '縦', isGradient: true },
+        { id: 'h_grad', label: '横', short: '横', isGradient: true },
+        { id: 'd_grad', label: '斜め', short: '斜め', isGradient: true },
+        { id: 'r_grad', label: '放射', short: '放射', isGradient: true },
+        { id: 'dots', label: '水玉', short: '水玉', isGradient: true },
+        { id: 'stripes', label: 'ストライプ', short: 'ストライプ', isGradient: true },
+        { id: 'check', label: 'チェック', short: 'チェック', isGradient: true },
+        { id: 'marble', label: 'マーブル', short: 'マーブル', isGradient: true },
+        { id: 'wave', label: 'ウェーブ', short: 'ウェーブ', isGradient: true },
+        { id: 'mosaic', label: 'モザイク', short: 'モザイク', isGradient: true },
+        // グラデーション無し・フラット模様（10種類）
+        { id: 'flat_dots', label: '水玉', short: '水玉', isGradient: false },
+        { id: 'flat_stripes', label: 'ストライプ', short: 'ストライプ', isGradient: false },
+        { id: 'flat_border', label: 'ボーダー', short: 'ボーダー', isGradient: false },
+        { id: 'flat_check', label: 'チェック格子', short: 'チェック格子', isGradient: false },
+        { id: 'flat_zigzag', label: 'ジグザグ山道', short: 'ジグザグ山道', isGradient: false },
+        { id: 'flat_triangle', label: '三角ウロコ', short: '三角ウロコ', isGradient: false },
+        { id: 'flat_rings', label: '同心円リング', short: '同心円リング', isGradient: false },
+        { id: 'flat_grid', label: '方眼グリッド', short: '方眼グリッド', isGradient: false },
+        { id: 'flat_diamond', label: 'ダイヤ菱形', short: 'ダイヤ菱形', isGradient: false },
+        { id: 'flat_confetti', label: '紙吹雪', short: '紙吹雪', isGradient: false }
+      ];
+
+      const PALETTE_MODES = [
+        { id: 'harmonious', label: '類似・調和トーン' },
+        { id: 'contrast', label: '補色・アクセント' },
+        { id: 'pastel', label: 'やわらかパステル' },
+        { id: 'vivid', label: 'ビビッド・ポップ' },
+        { id: 'deep', label: '深み・シック' },
+        { id: 'unexpected', label: '偶然のミックス' }
+      ];
+
+      // ---------------------------------------------------------
+      // 2. アプリケーション状態管理 (Single Source of Truth)
+      // ---------------------------------------------------------
+      const state = {
+        currentScreen: 'title',
+        colorCount: 3,
+        hasGradient: true,
+        patternId: 'v_grad',
+        colors: ['#FF8FA3', '#7BDFF2', '#B2F7EF'],
+        moodLabel: '類似・調和トーン',
+        seed: 12345,
+        locks: {
+          count: false,
+          colors: false,
+          grad: false,
+          pattern: false
+        },
+        soundEnabled: true,
+        darkMode: false,
+        collection: [],
+        favoriteColors: [],
+        selectedFavHex: null,
+        editingItemId: null,
+        sharingItem: null,
+        history: []
+      };
+
+      // ---------------------------------------------------------
+      // 3. サウンド＆幻想アンビエントBGM (Web Audio API)
+      // ---------------------------------------------------------
+      let audioCtx = null;
+      let bgmTimer = null;
+      let bgmChordIdx = 0;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'generate') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(392.0, now);
+          osc.frequency.exponentialRampToValueAtTime(440.0, now + 0.14);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'save') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.04, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.022, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      }
+
+      function playAmbientStep() {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx || ctx.state !== 'running') return;
+
+        const chords = [
+          [293.66, 440.0, 523.25, 659.25],
+          [261.63, 392.0, 493.88, 587.33],
+          [220.0, 329.63, 392.0, 493.88],
+          [246.94, 369.99, 440.0, 587.33]
+        ];
+        const chord = chords[bgmChordIdx % chords.length];
+        bgmChordIdx++;
+
+        const now = ctx.currentTime;
+        chord.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.12);
+          gain.gain.linearRampToValueAtTime(0.011, now + i * 0.12 + 1.2);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 4.4);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 4.5);
+        });
+      }
+
+      function startAmbientBgm() {
+        if (bgmTimer) return;
+        playAmbientStep();
+        bgmTimer = setInterval(playAmbientStep, 4200);
+      }
+
+      function stopAmbientBgm() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 4. 色変換・調和パレット生成ユーティリティ
+      // ---------------------------------------------------------
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function normalizeHex(hex) {
+        if (!hex) return '#888888';
+        let clean = String(hex).trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+          clean = clean.split('').map(c => c + c).join('');
+        }
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '#888888';
+        return '#' + clean.toUpperCase();
+      }
+
+      function hexToRgb(hex) {
+        const clean = normalizeHex(hex).slice(1);
+        const num = parseInt(clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+        return ('#' + toHex(r) + toHex(g) + toHex(b)).toUpperCase();
+      }
+
+      function hslToHex(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = clamp(s, 0, 100) / 100;
+        l = clamp(l, 0, 100) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; b = 0; }
+        else if (h < 120) { r = x; g = c; b = 0; }
+        else if (h < 180) { r = 0; g = c; b = x; }
+        else if (h < 240) { r = 0; g = x; b = c; }
+        else if (h < 300) { r = x; g = 0; b = c; }
+        else { r = c; g = 0; b = x; }
+        return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+      }
+
+      function hexToHsl(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+            case gn: h = (bn - rn) / d + 2; break;
+            case bn: h = (rn - gn) / d + 4; break;
+          }
+          h *= 60;
+        }
+        return { h, s: s * 100, l: l * 100 };
+      }
+
+      function mixHexColors(hex1, hex2, t) {
+        const c1 = hexToRgb(hex1);
+        const c2 = hexToRgb(hex2);
+        return rgbToHex(
+          c1.r + (c2.r - c1.r) * t,
+          c1.g + (c2.g - c1.g) * t,
+          c1.b + (c2.b - c1.b) * t
+        );
+      }
+
+      function expandPaletteForRendering(colors) {
+        if (!colors || colors.length === 0) return ['#888888', '#CCCCCC'];
+        if (colors.length === 1) {
+          const { h, s, l } = hexToHsl(colors[0]);
+          const light = hslToHex((h - 8 + 360) % 360, clamp(s * 0.78, 12, 95), clamp(l + 24, 18, 92));
+          const dark = hslToHex((h + 10) % 360, clamp(s * 1.08, 15, 98), clamp(l - 22, 12, 82));
+          return [light, colors[0], dark];
+        }
+        return colors;
+      }
+
+      function generateSingleDistinctColor(existingColors) {
+        const existingHues = existingColors.map(c => hexToHsl(c).h);
+        let bestHex = hslToHex(Math.random() * 360, 65, 62);
+        let bestDist = -1;
+        for (let i = 0; i < 16; i++) {
+          const h = Math.random() * 360;
+          const s = 48 + Math.random() * 44;
+          const l = 42 + Math.random() * 38;
+          const candidate = hslToHex(h, s, l);
+          if (existingHues.length === 0) return candidate;
+          const minDist = Math.min(...existingHues.map(eh => {
+            const diff = Math.abs(eh - h);
+            return Math.min(diff, 360 - diff);
+          }));
+          if (minDist > bestDist) {
+            bestDist = minDist;
+            bestHex = candidate;
+          }
+        }
+        return bestHex;
+      }
+
+      function generateColorPalette(count) {
+        const mode = PALETTE_MODES[Math.floor(Math.random() * PALETTE_MODES.length)];
+        const baseH = Math.random() * 360;
+        const colors = [];
+
+        for (let i = 0; i < count; i++) {
+          let h = baseH;
+          let s = 68;
+          let l = 60;
+
+          if (mode.id === 'harmonious') {
+            h = (baseH + i * 28 + (Math.random() * 14 - 7) + 360) % 360;
+            s = 58 + Math.random() * 28;
+            l = 52 + i * 10 + (Math.random() * 10 - 5);
+          } else if (mode.id === 'contrast') {
+            h = (baseH + (i === 0 ? 0 : i === 1 ? 165 : 210) + (Math.random() * 20 - 10) + 360) % 360;
+            s = 65 + Math.random() * 25;
+            l = 50 + Math.random() * 24;
+          } else if (mode.id === 'pastel') {
+            h = (baseH + i * 45 + Math.random() * 25) % 360;
+            s = 55 + Math.random() * 25;
+            l = 74 + Math.random() * 12;
+          } else if (mode.id === 'vivid') {
+            h = (baseH + i * 75 + Math.random() * 30) % 360;
+            s = 82 + Math.random() * 16;
+            l = 52 + Math.random() * 14;
+          } else if (mode.id === 'deep') {
+            h = (baseH + i * 36 + Math.random() * 20) % 360;
+            s = 42 + Math.random() * 32;
+            l = 26 + i * 12 + Math.random() * 10;
+          } else {
+            h = Math.random() * 360;
+            s = 45 + Math.random() * 48;
+            l = 36 + Math.random() * 44;
+          }
+          colors.push(hslToHex(h, s, l));
+        }
+
+        return { colors, moodLabel: mode.label };
+      }
+
+      // ---------------------------------------------------------
+      // 5. 履歴管理＆ランダム生成ロジック
+      // ---------------------------------------------------------
+      function pushHistory() {
+        state.history.push({
+          colorCount: state.colorCount,
+          hasGradient: state.hasGradient,
+          patternId: state.patternId,
+          colors: [...state.colors],
+          moodLabel: state.moodLabel,
+          seed: state.seed
+        });
+        if (state.history.length > 30) {
+          state.history.shift();
+        }
+        updateUndoButtonUI();
+      }
+
+      function undoLastState() {
+        if (state.history.length === 0) return;
+        const prev = state.history.pop();
+        state.colorCount = prev.colorCount;
+        state.hasGradient = prev.hasGradient;
+        state.patternId = prev.patternId;
+        state.colors = [...prev.colors];
+        state.moodLabel = prev.moodLabel;
+        state.seed = prev.seed;
+        updateUndoButtonUI();
+        updateStudioUI();
+        showToast('1つ前の状態に戻しました');
+      }
+
+      function updateUndoButtonUI() {
+        const btn = document.getElementById('btn-undo-state');
+        if (btn) {
+          btn.disabled = state.history.length === 0;
+        }
+      }
+
+      function generateNewCombination() {
+        pushHistory();
+
+        if (!state.locks.count && !state.locks.colors) {
+          state.colorCount = Math.floor(Math.random() * 3) + 1;
+        }
+
+        if (!state.locks.colors) {
+          const generated = generateColorPalette(state.colorCount);
+          state.colors = generated.colors;
+          state.moodLabel = generated.moodLabel;
+        }
+
+        if (!state.locks.grad) {
+          state.hasGradient = Math.random() < 0.65;
+        }
+
+        if (!state.locks.pattern) {
+          const candidates = PATTERNS.filter(p => p.isGradient === state.hasGradient);
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          state.patternId = picked.id;
+        } else {
+          const currentPat = PATTERNS.find(p => p.id === state.patternId);
+          if (currentPat && currentPat.isGradient !== state.hasGradient) {
+            const candidates = PATTERNS.filter(p => p.isGradient === state.hasGradient);
+            const matching = candidates.find(p => p.short === currentPat.short);
+            state.patternId = (matching || candidates[0]).id;
+          }
+        }
+
+        state.seed = Math.floor(Math.random() * 999999) + 1;
+        updateStudioUI();
+      }
+
+      // ---------------------------------------------------------
+      // 6. キャンバス描画エンジン（全20パターン）
+      // ---------------------------------------------------------
+      function createSeededRandom(seed) {
+        let s = (seed || 12345) % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function addStopsToGradient(grad, palette) {
+        if (palette.length === 1) {
+          grad.addColorStop(0, palette[0]);
+          grad.addColorStop(1, palette[0]);
+          return;
+        }
+        palette.forEach((hex, idx) => {
+          grad.addColorStop(idx / (palette.length - 1), hex);
+        });
+      }
+
+      function samplePaletteContinuous(palette, t) {
+        t = clamp(t, 0, 1);
+        if (palette.length === 1) return palette[0];
+        const scaled = t * (palette.length - 1);
+        const idx = Math.min(Math.floor(scaled), palette.length - 2);
+        const frac = scaled - idx;
+        return mixHexColors(palette[idx], palette[idx + 1], frac);
+      }
+
+      function renderArtToCanvas(canvas, config) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const rawColors = (config.colors && config.colors.length > 0) ? config.colors : ['#FF8FA3', '#7BDFF2'];
+        const palette = expandPaletteForRendering(rawColors);
+        const patternId = config.patternId || 'v_grad';
+        const rand = createSeededRandom(config.seed || 12345);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // --- A. グラデーション有り（10パターン） ---
+        if (patternId === 'v_grad') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          addStopsToGradient(g, palette);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          return;
+        }
+
+        if (patternId === 'h_grad') {
+          const g = ctx.createLinearGradient(0, 0, w, 0);
+          addStopsToGradient(g, palette);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          return;
+        }
+
+        if (patternId === 'd_grad') {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          addStopsToGradient(g, palette);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          return;
+        }
+
+        if (patternId === 'r_grad') {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.04, w * 0.5, h * 0.5, w * 0.72);
+          addStopsToGradient(g, palette);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          return;
+        }
+
+        if (patternId === 'dots') {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          addStopsToGradient(bg, palette);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.42)';
+          ctx.fillRect(0, 0, w, h);
+
+          const cols = 6;
+          const step = w / cols;
+          for (let row = 0; row <= cols; row++) {
+            for (let col = 0; col <= cols; col++) {
+              const cx = col * step + (row % 2 === 1 ? step * 0.5 : 0);
+              const cy = row * step;
+              const t = clamp((cx / w * 0.55 + cy / h * 0.45), 0, 1);
+              const dotColor = samplePaletteContinuous([...palette].reverse(), t);
+              const radius = step * (0.24 + 0.14 * Math.sin((row + col) * 0.9 + rand()));
+              const rg = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius);
+              const rgb = hexToRgb(dotColor);
+              rg.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.96)`);
+              rg.addColorStop(0.65, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.72)`);
+              rg.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+              ctx.fillStyle = rg;
+              ctx.beginPath();
+              ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          return;
+        }
+
+        if (patternId === 'stripes') {
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          addStopsToGradient(bg, palette);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const count = 9;
+          const stripeW = w / count;
+          for (let i = 0; i < count; i++) {
+            const x = i * stripeW;
+            const sg = ctx.createLinearGradient(x, 0, x + stripeW, 0);
+            const c = samplePaletteContinuous([...palette].reverse(), i / (count - 1));
+            const rgb = hexToRgb(c);
+            sg.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+            sg.addColorStop(0.5, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.85)`);
+            sg.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+            ctx.fillStyle = sg;
+            ctx.fillRect(x, 0, stripeW, h);
+          }
+          return;
+        }
+
+        if (patternId === 'check') {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          addStopsToGradient(bg, palette);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const cells = 6;
+          const cw = w / cells;
+          const ch = h / cells;
+          for (let i = 0; i < cells; i++) {
+            const c1 = samplePaletteContinuous(palette, i / (cells - 1));
+            const rgb1 = hexToRgb(c1);
+            const gx = ctx.createLinearGradient(i * cw, 0, (i + 1) * cw, 0);
+            gx.addColorStop(0, `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0)`);
+            gx.addColorStop(0.5, `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0.52)`);
+            gx.addColorStop(1, `rgba(${rgb1.r}, ${rgb1.g}, ${rgb1.b}, 0)`);
+            ctx.fillStyle = gx;
+            ctx.fillRect(i * cw, 0, cw, h);
+
+            const c2 = samplePaletteContinuous([...palette].reverse(), i / (cells - 1));
+            const rgb2 = hexToRgb(c2);
+            const gy = ctx.createLinearGradient(0, i * ch, 0, (i + 1) * ch);
+            gy.addColorStop(0, `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0)`);
+            gy.addColorStop(0.5, `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0.52)`);
+            gy.addColorStop(1, `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, 0)`);
+            ctx.fillStyle = gy;
+            ctx.fillRect(0, i * ch, w, ch);
+          }
+          return;
+        }
+
+        if (patternId === 'marble' || patternId === 'wave') {
+          const size = 160;
+          const off = document.createElement('canvas');
+          off.width = size;
+          off.height = size;
+          const octx = off.getContext('2d');
+          const imgData = octx.createImageData(size, size);
+          const data = imgData.data;
+          const p1 = rand() * Math.PI * 2;
+          const p2 = rand() * Math.PI * 2;
+          const parsed = palette.map(hexToRgb);
+
+          for (let y = 0; y < size; y++) {
+            const ny = y / size;
+            for (let x = 0; x < size; x++) {
+              const nx = x / size;
+              let t = 0;
+              if (patternId === 'marble') {
+                const wx = nx + 0.22 * Math.sin(ny * 6.5 + p1) + 0.1 * Math.cos(nx * 9.0 + p2);
+                const wy = ny + 0.22 * Math.cos(nx * 6.0 + p2) + 0.1 * Math.sin(ny * 8.5 + p1);
+                t = 0.5 + 0.5 * Math.sin((wx * 3.4 + wy * 2.8) * Math.PI + p1);
+              } else {
+                const wave = Math.sin(nx * Math.PI * 5 + p1) * 0.12;
+                t = 0.5 + 0.5 * Math.sin((ny + wave) * Math.PI * 6 + p2);
+              }
+              t = clamp(t, 0, 1);
+              const scaled = t * (parsed.length - 1);
+              const idx = Math.min(Math.floor(scaled), parsed.length - 2);
+              const frac = scaled - idx;
+              const cA = parsed[idx];
+              const cB = parsed[idx + 1];
+              const offset = (y * size + x) * 4;
+              data[offset] = cA.r + (cB.r - cA.r) * frac;
+              data[offset + 1] = cA.g + (cB.g - cA.g) * frac;
+              data[offset + 2] = cA.b + (cB.b - cA.b) * frac;
+              data[offset + 3] = 255;
+            }
+          }
+          octx.putImageData(imgData, 0, 0);
+          ctx.drawImage(off, 0, 0, w, h);
+          return;
+        }
+
+        if (patternId === 'mosaic') {
+          const grid = 8;
+          const cellW = w / grid;
+          const cellH = h / grid;
+          for (let r = 0; r < grid; r++) {
+            for (let c = 0; c < grid; c++) {
+              const x = c * cellW;
+              const y = r * cellH;
+              const baseT = clamp((r + c) / ((grid - 1) * 2) + (rand() * 0.24 - 0.12), 0, 1);
+              const c1 = samplePaletteContinuous(palette, baseT);
+              const c2 = samplePaletteContinuous(palette, clamp(baseT + 0.28, 0, 1));
+              const mg = ctx.createLinearGradient(x, y, x + cellW, y + cellH);
+              mg.addColorStop(0, c1);
+              mg.addColorStop(1, c2);
+              ctx.fillStyle = mg;
+              ctx.fillRect(x, y, cellW + 0.5, cellH + 0.5);
+            }
+          }
+          return;
+        }
+
+        // --- B. グラデーション無し・フラット模様（10パターン） ---
+        const flatColors = rawColors.length === 1
+          ? [rawColors[0], palette[0]]
+          : rawColors;
+
+        ctx.fillStyle = flatColors[0];
+        ctx.fillRect(0, 0, w, h);
+
+        if (patternId === 'flat_dots') {
+          const cols = 6;
+          const step = w / cols;
+          for (let r = 0; r <= cols; r++) {
+            for (let c = 0; c <= cols; c++) {
+              const cx = c * step + (r % 2 === 1 ? step * 0.5 : 0);
+              const cy = r * step;
+              ctx.fillStyle = flatColors[(r + c) % (flatColors.length - 1) + 1];
+              ctx.beginPath();
+              ctx.arc(cx, cy, step * 0.24, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (patternId === 'flat_stripes') {
+          const count = 9;
+          const sw = w / count;
+          for (let i = 0; i < count; i++) {
+            ctx.fillStyle = flatColors[i % flatColors.length];
+            ctx.fillRect(i * sw, 0, sw + 0.5, h);
+          }
+        } else if (patternId === 'flat_border') {
+          const count = 9;
+          const sh = h / count;
+          for (let i = 0; i < count; i++) {
+            ctx.fillStyle = flatColors[i % flatColors.length];
+            ctx.fillRect(0, i * sh, w, sh + 0.5);
+          }
+        } else if (patternId === 'flat_check') {
+          const cells = 6;
+          const cw = w / cells;
+          for (let r = 0; r < cells; r++) {
+            for (let c = 0; c < cells; c++) {
+              ctx.fillStyle = flatColors[(r + c) % flatColors.length];
+              ctx.fillRect(c * cw, r * cw, cw + 0.5, cw + 0.5);
+            }
+          }
+        } else if (patternId === 'flat_zigzag') {
+          const rows = 6;
+          const rowH = h / rows;
+          const peaks = 6;
+          const stepX = w / peaks;
+          for (let r = 0; r <= rows; r++) {
+            ctx.fillStyle = flatColors[r % flatColors.length];
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            ctx.lineTo(0, r * rowH);
+            for (let p = 0; p <= peaks; p++) {
+              const px = p * stepX;
+              const py = r * rowH + (p % 2 === 0 ? -rowH * 0.35 : rowH * 0.35);
+              ctx.lineTo(px, py);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (patternId === 'flat_triangle') {
+          const cols = 6;
+          const cw = w / cols;
+          const ch = cw * 0.86;
+          const rows = Math.ceil(h / ch) + 1;
+          for (let r = 0; r < rows; r++) {
+            for (let c = -1; c <= cols; c++) {
+              const x = c * cw + (r % 2 === 1 ? cw * 0.5 : 0);
+              const y = r * ch;
+              ctx.fillStyle = flatColors[(r + c + 6) % flatColors.length];
+              ctx.beginPath();
+              ctx.moveTo(x + cw * 0.5, y);
+              ctx.lineTo(x + cw, y + ch);
+              ctx.lineTo(x, y + ch);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
+        } else if (patternId === 'flat_rings') {
+          const rings = 7;
+          const maxR = w * 0.68;
+          for (let i = rings; i >= 1; i--) {
+            ctx.fillStyle = flatColors[i % flatColors.length];
+            ctx.beginPath();
+            ctx.arc(w * 0.5, h * 0.5, (maxR / rings) * i, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (patternId === 'flat_grid') {
+          const cells = 6;
+          const cw = w / cells;
+          ctx.lineWidth = Math.max(4, w * 0.025);
+          for (let i = 1; i < cells; i++) {
+            ctx.strokeStyle = flatColors[i % (flatColors.length - 1) + 1];
+            ctx.beginPath();
+            ctx.moveTo(i * cw, 0);
+            ctx.lineTo(i * cw, h);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, i * cw);
+            ctx.lineTo(w, i * cw);
+            ctx.stroke();
+          }
+        } else if (patternId === 'flat_diamond') {
+          const cols = 5;
+          const cw = w / cols;
+          for (let r = 0; r <= cols; r++) {
+            for (let c = 0; c <= cols; c++) {
+              const cx = c * cw + (r % 2 === 1 ? cw * 0.5 : 0);
+              const cy = r * cw;
+              ctx.fillStyle = flatColors[(r + c) % (flatColors.length - 1) + 1];
+              ctx.beginPath();
+              ctx.moveTo(cx, cy - cw * 0.36);
+              ctx.lineTo(cx + cw * 0.36, cy);
+              ctx.lineTo(cx, cy + cw * 0.36);
+              ctx.lineTo(cx - cw * 0.36, cy);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
+        } else if (patternId === 'flat_confetti') {
+          for (let i = 0; i < 42; i++) {
+            const x = rand() * w;
+            const y = rand() * h;
+            const rw = w * (0.04 + rand() * 0.05);
+            const rh = h * (0.02 + rand() * 0.03);
+            const angle = rand() * Math.PI * 2;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = flatColors[i % (flatColors.length - 1) + 1];
+            ctx.fillRect(-rw * 0.5, -rh * 0.5, rw, rh);
+            ctx.restore();
+          }
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 7. UI更新＆お気に入りカラー・スウォッチ管理
+      // ---------------------------------------------------------
+      function getPatternDisplayInfo(patternId) {
+        const pat = PATTERNS.find(p => p.id === patternId) || PATTERNS[0];
+        return pat;
+      }
+
+      function populatePatternSelectOptions() {
+        const sel = document.getElementById('select-pattern');
+        if (!sel) return;
+        const filtered = PATTERNS.filter(p => p.isGradient === state.hasGradient);
+        sel.innerHTML = '';
+        filtered.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.label;
+          if (p.id === state.patternId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function loadFavoriteColorsFromStorage() {
+        try {
+          const raw = localStorage.getItem(FAV_COLORS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.favoriteColors = parsed.map(normalizeHex);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveFavoriteColorsToStorage() {
+        try {
+          localStorage.setItem(FAV_COLORS_KEY, JSON.stringify(state.favoriteColors));
+        } catch (e) {}
+      }
+
+      function toggleFavoriteColor(hex) {
+        const norm = normalizeHex(hex);
+        const idx = state.favoriteColors.indexOf(norm);
+        if (idx >= 0) {
+          state.favoriteColors.splice(idx, 1);
+          showToast(`${norm} をお気に入りから解除しました`);
+        } else {
+          state.favoriteColors.unshift(norm);
+          showToast(`${norm} をお気に入りに保存しました`);
+        }
+        saveFavoriteColorsToStorage();
+        updateStudioUI();
+      }
+
+      function renderFavoriteColorsDropdown() {
+        const listEl = document.getElementById('fav-colors-list');
+        const countEl = document.getElementById('fav-colors-count');
+        if (!listEl || !countEl) return;
+
+        countEl.textContent = `${state.favoriteColors.length}件`;
+
+        if (state.favoriteColors.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-zinc-400 text-center py-4">各色のハートボタンから<br>お気に入りの色を保存できます</p>`;
+          return;
+        }
+
+        if (state.selectedFavHex) {
+          const slotLabels = state.colors.length === 1
+            ? ['この色と入れ替える']
+            : state.colors.length === 2
+              ? ['左の色と入れ替える', '右の色と入れ替える']
+              : ['左の色と入れ替える', '真ん中の色と入れ替える', '右の色と入れ替える'];
+
+          listEl.innerHTML = `
+            <div class="p-1.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-md border border-zinc-200 inline-block" style="background:${state.selectedFavHex}"></span>
+                  <span class="font-mono-code text-xs font-bold text-zinc-900">${state.selectedFavHex}</span>
+                </div>
+                <button type="button" id="btn-fav-back" class="text-[11px] font-bold text-zinc-500 hover:text-zinc-800 cursor-pointer">戻る</button>
+              </div>
+              <p class="text-[11px] font-bold text-zinc-500">どの場所と入れ替えますか？</p>
+              <div class="space-y-1">
+                ${state.colors.map((c, idx) => `
+                  <button type="button" data-slot-idx="${idx}" class="btn-apply-fav-slot w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-xs font-bold text-zinc-800 cursor-pointer">
+                    <span>${slotLabels[idx]}</span>
+                    <span class="w-4 h-4 rounded-md border border-zinc-300" style="background:${c}"></span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          listEl.querySelector('#btn-fav-back')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.selectedFavHex = null;
+            renderFavoriteColorsDropdown();
+          });
+
+          listEl.querySelectorAll('.btn-apply-fav-slot').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const slotIdx = Number(btn.dataset.slotIdx);
+              if (!Number.isNaN(slotIdx) && state.selectedFavHex) {
+                pushHistory();
+                state.colors[slotIdx] = state.selectedFavHex;
+                state.selectedFavHex = null;
+                document.getElementById('fav-colors-dropdown')?.classList.add('hidden');
+                playTone('click');
+                updateStudioUI();
+              }
+            });
+          });
+          return;
+        }
+
+        listEl.innerHTML = state.favoriteColors.map(hex => `
+          <div class="flex items-center justify-between gap-1.5 p-1.5 rounded-xl hover:bg-zinc-50">
+            <button type="button" data-fav-hex="${hex}" class="btn-select-fav flex-1 flex items-center gap-2 text-left cursor-pointer">
+              <span class="w-5 h-5 rounded-lg border border-zinc-200 shrink-0" style="background:${hex}"></span>
+              <span class="font-mono-code text-xs font-bold text-zinc-800">${hex}</span>
+            </button>
+            <button type="button" data-del-fav="${hex}" class="p-1 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="削除">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.btn-select-fav').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.selectedFavHex = btn.dataset.favHex;
+            playTone('click');
+            renderFavoriteColorsDropdown();
+          });
+        });
+
+        listEl.querySelectorAll('[data-del-fav]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavoriteColor(btn.dataset.delFav);
+            renderFavoriteColorsDropdown();
+          });
+        });
+      }
+
+      function updateStudioUI() {
+        const pat = getPatternDisplayInfo(state.patternId);
+        const headlineEl = document.getElementById('recipe-headline');
+        if (headlineEl) {
+          const gradSuffix = pat.isGradient ? '（グラデーション）' : '（フラット）';
+          headlineEl.textContent = `${state.colorCount}色 × ${pat.label}${gradSuffix}`;
+        }
+
+        const countSelect = document.getElementById('select-color-count');
+        if (countSelect) countSelect.value = String(state.colorCount);
+
+        const singleNote = document.getElementById('single-color-note');
+        if (singleNote) {
+          singleNote.classList.toggle('hidden', state.colorCount !== 1);
+        }
+
+        const gradSelect = document.getElementById('select-grad-mode');
+        if (gradSelect) gradSelect.value = state.hasGradient ? 'grad' : 'flat';
+
+        populatePatternSelectOptions();
+
+        // ロックボタン表示更新
+        document.querySelectorAll('.lock-toggle').forEach(btn => {
+          const target = btn.dataset.target;
+          const locked = Boolean(state.locks[target]);
+          btn.classList.toggle('bg-amber-100/80', locked);
+          btn.classList.toggle('text-amber-800', locked);
+          btn.querySelector('.lock-icon-open')?.classList.toggle('hidden', locked);
+          btn.querySelector('.lock-icon-closed')?.classList.toggle('hidden', !locked);
+        });
+
+        // スウォッチ描画
+        const swatchContainer = document.getElementById('swatch-container');
+        if (swatchContainer) {
+          swatchContainer.className = `grid gap-2 pt-0.5 ${
+            state.colors.length === 1 ? 'grid-cols-1' : state.colors.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+          }`;
+
+          swatchContainer.innerHTML = state.colors.map((hex, idx) => {
+            const isFav = state.favoriteColors.includes(normalizeHex(hex));
+            return `
+              <div class="bg-white p-2 rounded-xl border border-zinc-200/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-reroll-idx="${idx}" class="btn-reroll-single p-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 cursor-pointer" title="この色だけ変更する">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                    </button>
+
+                    <label class="p-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 cursor-pointer relative flex items-center justify-center" title="スポイトから色を選ぶ">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m15 11.25 1.5 1.5.75-.75V8.758l2.276-.61a3 3 0 1 0-3.675-3.675l-.61 2.277H12l-.75.75 1.5 1.5M15 11.25l-8.47 8.47c-.34.34-.8.53-1.28.53s-.94.19-1.28.53l-.97.97-.75-.75.97-.97c.34-.34.53-.8.53-1.28s.19-.94.53-1.28L12.75 9M15 11.25 12.75 9"/></svg>
+                      <input type="color" data-picker-idx="${idx}" value="${normalizeHex(hex)}" class="swatch-color-picker absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+                    </label>
+                  </div>
+
+                  <button type="button" data-fav-hex="${normalizeHex(hex)}" class="btn-fav-single p-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 ${isFav ? 'text-rose-500' : 'text-zinc-500'} cursor-pointer" title="お気に入りカラーに保存">
+                    <svg class="w-3.5 h-3.5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+                  </button>
+                </div>
+
+                <div class="w-full h-10 sm:h-11 rounded-lg border border-black/10 shadow-inner" style="background-color: ${normalizeHex(hex)}"></div>
+
+                <div class="text-center font-mono-code text-[11px] font-bold text-zinc-600 select-none">
+                  ${normalizeHex(hex)}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          swatchContainer.querySelectorAll('.btn-reroll-single').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.rerollIdx);
+              if (Number.isNaN(idx)) return;
+              pushHistory();
+              const others = state.colors.filter((_, i) => i !== idx);
+              state.colors[idx] = generateSingleDistinctColor(others);
+              playTone('click');
+              updateStudioUI();
+            });
+          });
+
+          swatchContainer.querySelectorAll('.swatch-color-picker').forEach(input => {
+            input.addEventListener('change', (e) => {
+              const idx = Number(e.target.dataset.pickerIdx);
+              if (Number.isNaN(idx)) return;
+              pushHistory();
+              state.colors[idx] = normalizeHex(e.target.value);
+              playTone('click');
+              updateStudioUI();
+            });
+          });
+
+          swatchContainer.querySelectorAll('.btn-fav-single').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playTone('click');
+              toggleFavoriteColor(btn.dataset.favHex);
+            });
+          });
+        }
+
+        // メインキャンバス描画
+        const mainCanvas = document.getElementById('main-art-canvas');
+        renderArtToCanvas(mainCanvas, {
+          colors: state.colors,
+          patternId: state.patternId,
+          seed: state.seed
+        });
+
+        // スマホフローティングプレビュー更新
+        updateMobileFloatingPreview();
+      }
+
+      function updateMobileFloatingPreview() {
+        const floatingCanvas = document.getElementById('mobile-floating-canvas');
+        const floatingSwatches = document.getElementById('mobile-floating-swatches');
+        if (floatingCanvas) {
+          renderArtToCanvas(floatingCanvas, {
+            colors: state.colors,
+            patternId: state.patternId,
+            seed: state.seed
+          });
+        }
+        if (floatingSwatches) {
+          floatingSwatches.innerHTML = state.colors.map(c =>
+            `<span class="w-3.5 h-3.5 rounded-full border border-black/15 inline-block" style="background:${normalizeHex(c)}"></span>`
+          ).join('');
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 8. アーカイブ保存・一覧・詳細モーダル管理
+      // ---------------------------------------------------------
+      function updateCollectionCounts() {
+        const count = state.collection.length;
+        const titleEl = document.getElementById('title-saved-count');
+        const studioEl = document.getElementById('studio-saved-count');
+        const modalEl = document.getElementById('modal-total-badge');
+        if (titleEl) titleEl.textContent = String(count);
+        if (studioEl) studioEl.textContent = String(count);
+        if (modalEl) modalEl.textContent = String(count);
+      }
+
+      function loadCollectionFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.collection = parsed;
+            }
+          }
+        } catch (e) {}
+        updateCollectionCounts();
+      }
+
+      function saveCollectionToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.collection));
+        } catch (e) {}
+        updateCollectionCounts();
+      }
+
+      function saveCurrentToCollection() {
+        const titleInput = document.getElementById('input-art-title');
+        const memoInput = document.getElementById('input-art-memo');
+        const title = (titleInput?.value || '').trim() || '無題';
+        const memo = (memoInput?.value || '').trim();
+
+        const newItem = {
+          id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          title,
+          memo,
+          colorCount: state.colorCount,
+          hasGradient: state.hasGradient,
+          patternId: state.patternId,
+          colors: [...state.colors],
+          seed: state.seed,
+          createdAt: new Date().toLocaleDateString('ja-JP')
+        };
+
+        state.collection.unshift(newItem);
+        saveCollectionToStorage();
+        if (titleInput) titleInput.value = '';
+        if (memoInput) memoInput.value = '';
+        playTone('save');
+        showToast(`「${title}」をアーカイブに保存しました`);
+      }
+
+      function renderCollectionGrid() {
+        const grid = document.getElementById('collection-grid');
+        if (!grid) return;
+
+        const keyword = (document.getElementById('search-collection')?.value || '').trim().toLowerCase();
+        const countFilter = document.getElementById('filter-color-count')?.value || 'all';
+
+        const filtered = state.collection.filter(item => {
+          if (countFilter !== 'all' && String(item.colorCount) !== countFilter) return false;
+          if (!keyword) return true;
+          const pat = getPatternDisplayInfo(item.patternId);
+          const hay = `${item.title} ${item.memo} ${item.colorCount}色 ${pat.label}`.toLowerCase();
+          return hay.includes(keyword);
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full py-12 text-center text-zinc-400 text-sm">
+              保存された色・模様はまだありません
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+          const pat = getPatternDisplayInfo(item.patternId);
+          return `
+            <article data-item-id="${item.id}" class="collection-card bg-white rounded-2xl border border-zinc-200/90 p-3 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col gap-2.5">
+              <div class="flex items-center gap-3">
+                <canvas data-thumb-id="${item.id}" width="160" height="160" class="w-16 h-16 rounded-xl border border-zinc-200 shrink-0 block"></canvas>
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 mb-1">${item.colorCount}色 × ${pat.label}</span>
+                  <h4 class="text-sm font-black text-zinc-900 truncate">${escapeHtml(item.title)}</h4>
+                  <p class="text-xs text-zinc-500 truncate">${escapeHtml(item.memo || 'メモなし')}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-zinc-100">
+                <div class="flex items-center gap-1">
+                  ${(item.colors || []).map(c => `<span class="w-4 h-4 rounded-full border border-black/10" style="background:${normalizeHex(c)}"></span>`).join('')}
+                </div>
+                <span class="text-[10px] font-mono-code text-zinc-400">${escapeHtml(item.createdAt || '')}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        filtered.forEach(item => {
+          const thumbCanvas = grid.querySelector(`canvas[data-thumb-id="${item.id}"]`);
+          if (thumbCanvas) {
+            renderArtToCanvas(thumbCanvas, item);
+          }
+        });
+
+        grid.querySelectorAll('.collection-card').forEach(card => {
+          card.addEventListener('click', () => {
+            playTone('click');
+            openDetailModal(card.dataset.itemId);
+          });
+        });
+      }
+
+      function openDetailModal(itemId) {
+        const item = state.collection.find(i => i.id === itemId);
+        if (!item) return;
+        state.editingItemId = item.id;
+
+        const pat = getPatternDisplayInfo(item.patternId);
+        const badge = document.getElementById('detail-recipe-badge');
+        if (badge) badge.textContent = `${item.colorCount}色 × ${pat.label}`;
+
+        const canvas = document.getElementById('detail-preview-canvas');
+        renderArtToCanvas(canvas, item);
+
+        const swatchesEl = document.getElementById('detail-swatches');
+        if (swatchesEl) {
+          swatchesEl.innerHTML = (item.colors || []).map(c => `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-100 text-[11px] font-mono-code font-bold text-zinc-700">
+              <span class="w-3 h-3 rounded-full border border-black/10" style="background:${normalizeHex(c)}"></span>
+              ${normalizeHex(c)}
+            </span>
+          `).join('');
+        }
+
+        const titleInput = document.getElementById('detail-edit-title');
+        const memoInput = document.getElementById('detail-edit-memo');
+        const dateEl = document.getElementById('detail-created-at');
+        if (titleInput) titleInput.value = item.title || '';
+        if (memoInput) memoInput.value = item.memo || '';
+        if (dateEl) dateEl.textContent = item.createdAt || '';
+
+        const modal = document.getElementById('detail-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeDetailModal() {
+        const modal = document.getElementById('detail-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        state.editingItemId = null;
+      }
+
+      // ---------------------------------------------------------
+      // 9. PNG書き出し・レシピカード・共有画像生成
+      // ---------------------------------------------------------
+      function downloadCanvasPng(canvas, filename) {
+        if (!canvas) return;
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function exportRecipeCardPng(item) {
+        const pat = getPatternDisplayInfo(item.patternId);
+        const card = document.createElement('canvas');
+        card.width = 760;
+        card.height = 980;
+        const ctx = card.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, card.width, card.height);
+
+        const artCanvas = document.createElement('canvas');
+        artCanvas.width = 640;
+        artCanvas.height = 640;
+        renderArtToCanvas(artCanvas, item);
+        ctx.drawImage(artCanvas, 60, 60, 640, 640);
+
+        ctx.fillStyle = '#18181B';
+        ctx.font = 'bold 34px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText(item.title || '無題', 60, 765);
+
+        ctx.fillStyle = '#71717A';
+        ctx.font = 'bold 20px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText(`${item.colorCount}色 × ${pat.label}`, 60, 805);
+
+        (item.colors || []).forEach((hex, idx) => {
+          const x = 60 + idx * 175;
+          ctx.fillStyle = normalizeHex(hex);
+          ctx.fillRect(x, 830, 26, 26);
+          ctx.fillStyle = '#3F3F46';
+          ctx.font = 'bold 18px Inter, monospace';
+          ctx.fillText(normalizeHex(hex), x + 36, 850);
+        });
+
+        if (item.memo) {
+          ctx.fillStyle = '#52525B';
+          ctx.font = '18px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(item.memo.slice(0, 36), 60, 905);
+        }
+
+        ctx.fillStyle = '#A1A1AA';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText('LINK', 655, 945);
+
+        const safeName = (item.title || 'LINK').replace(/\s+/g, '_');
+        downloadCanvasPng(card, `LINK_card_${safeName}.png`);
+        showToast('レシピカードPNGを保存しました');
+      }
+
+      function createShareImageCanvas(item) {
+        const hasTitle = Boolean(item.title && item.title.trim());
+        const cardCanvas = document.createElement('canvas');
+        cardCanvas.width = 800;
+        cardCanvas.height = hasTitle ? 920 : 800;
+        const ctx = cardCanvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+
+        const artCanvas = document.createElement('canvas');
+        artCanvas.width = 720;
+        artCanvas.height = 720;
+        renderArtToCanvas(artCanvas, item);
+        ctx.drawImage(artCanvas, 40, 40, 720, 720);
+
+        if (hasTitle) {
+          ctx.fillStyle = '#18181B';
+          ctx.font = 'bold 36px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(item.title.trim(), 400, 845);
+        }
+
+        return cardCanvas;
+      }
+
+      function shareArtRecipe(item) {
+        state.sharingItem = {
+          title: item.title || '',
+          memo: item.memo || '',
+          colorCount: item.colorCount,
+          patternId: item.patternId,
+          colors: [...(item.colors || [])],
+          seed: item.seed || state.seed
+        };
+
+        const previewCanvas = document.getElementById('share-preview-canvas');
+        const generated = createShareImageCanvas(state.sharingItem);
+        if (previewCanvas && generated) {
+          previewCanvas.width = generated.width;
+          previewCanvas.height = generated.height;
+          const pctx = previewCanvas.getContext('2d');
+          pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+          pctx.drawImage(generated, 0, 0);
+        }
+
+        const titleLabel = document.getElementById('share-preview-title');
+        if (titleLabel) {
+          titleLabel.textContent = (state.sharingItem.title && state.sharingItem.title.trim()) || 'LINK';
+        }
+
+        const shareModal = document.getElementById('share-modal');
+        if (shareModal) {
+          shareModal.classList.remove('hidden');
+          shareModal.classList.add('flex');
+        }
+      }
+
+      function closeShareModal() {
+        const shareModal = document.getElementById('share-modal');
+        if (shareModal) {
+          shareModal.classList.add('hidden');
+          shareModal.classList.remove('flex');
+        }
+      }
+
+      async function triggerNativeOrFallbackShare() {
+        const item = state.sharingItem;
+        if (!item) return;
+        const shareText = `気になる色を探そう。\n『LINK』\n${SHARE_URL}`;
+        const shareCanvas = createShareImageCanvas(item);
+        const safeName = (item.title && item.title.trim() ? item.title.trim() : 'LINK').replace(/\s+/g, '_');
+
+        const imageBlob = await new Promise((resolve) => {
+          shareCanvas.toBlob((blob) => resolve(blob), 'image/png');
+        });
+
+        if (navigator.share) {
+          try {
+            if (imageBlob) {
+              const imageFile = new File([imageBlob], `${safeName}.png`, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+                await navigator.share({
+                  text: shareText,
+                  files: [imageFile]
+                });
+                closeShareModal();
+                return;
+              }
+            }
+            await navigator.share({
+              title: 'LINK',
+              text: shareText,
+              url: SHARE_URL
+            });
+            closeShareModal();
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+
+        copyTextFallback(shareText);
+        downloadCanvasPng(shareCanvas, `${safeName}.png`);
+        showToast('共有文をコピーし、タイトル入り画像を保存しました');
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // ignore
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden', 'toast-show');
+        void box.offsetWidth;
+        box.classList.add('toast-show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+        }, 2400);
+      }
+
+      // ---------------------------------------------------------
+      // 10. 画面遷移・テーマ・サウンド・タイトルプレビュー
+      // ---------------------------------------------------------
+      function createOgpCanvas() {
+        const ogpCanvas = document.createElement('canvas');
+        ogpCanvas.width = 1200;
+        ogpCanvas.height = 630;
+        const ctx = ogpCanvas.getContext('2d');
+
+        // 背景グラデーション
+        const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+        bg.addColorStop(0, '#F7F7F5');
+        bg.addColorStop(1, '#ECECE8');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1200, 630);
+
+        // 左側にアートサンプルカードを描画
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(90, 95, 440, 440, 36);
+        ctx.fill();
+
+        const sampleArt = document.createElement('canvas');
+        sampleArt.width = 400;
+        sampleArt.height = 400;
+        renderArtToCanvas(sampleArt, {
+          colors: ['#FF8FA3', '#7BDFF2', '#B2F7EF'],
+          patternId: 'marble',
+          seed: 777
+        });
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(110, 115, 400, 400, 26);
+        ctx.clip();
+        ctx.drawImage(sampleArt, 110, 115, 400, 400);
+        ctx.restore();
+
+        // 右側にタイトルとキャッチコピーを描画
+        ctx.fillStyle = '#18181B';
+        ctx.font = '900 104px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('LINK', 595, 295);
+
+        ctx.fillStyle = '#52525B';
+        ctx.font = '700 30px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('気になる色を探そう。', 600, 365);
+
+        ctx.fillStyle = '#71717A';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('1〜3色のグラデーション × 模様のカラーアトリエ', 600, 415);
+
+        // 3色のカラーチップ装飾
+        const demoColors = ['#FF8FA3', '#7BDFF2', '#B2F7EF'];
+        demoColors.forEach((c, i) => {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(622 + i * 56, 480, 18, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        return ogpCanvas;
+      }
+
+      function generateDynamicOgpDataUrl() {
+        return createOgpCanvas().toDataURL('image/png');
+      }
+
+      function applyDynamicOgpMeta() {
+        try {
+          const dataUrl = generateDynamicOgpDataUrl();
+          const ogImg = document.querySelector('meta[property="og:image"]');
+          const twImg = document.querySelector('meta[name="twitter:image"]');
+          if (ogImg && !ogImg.getAttribute('content')?.startsWith('http')) {
+            ogImg.setAttribute('content', dataUrl);
+          }
+          if (twImg && !twImg.getAttribute('content')?.startsWith('http')) {
+            twImg.setAttribute('content', dataUrl);
+          }
+        } catch (e) {}
+      }
+
+      function switchScreen(target, direction = 'right') {
+        const titleEl = document.getElementById('title-screen');
+        const studioEl = document.getElementById('studio-screen');
+        if (!titleEl || !studioEl) return;
+
+        titleEl.classList.remove('active', 'slide-from-right', 'slide-from-left');
+        studioEl.classList.remove('active', 'slide-from-right', 'slide-from-left');
+
+        const animClass = direction === 'left' ? 'slide-from-left' : 'slide-from-right';
+        if (target === 'studio') {
+          state.currentScreen = 'studio';
+          studioEl.classList.add('active', animClass);
+          updateStudioUI();
+        } else {
+          state.currentScreen = 'title';
+          titleEl.classList.add('active', animClass);
+        }
+      }
+
+      function applyThemeUI() {
+        document.body.classList.toggle('dark-mode', state.darkMode);
+        document.querySelectorAll('.icon-theme-moon').forEach(el => {
+          el.classList.toggle('hidden', state.darkMode);
+        });
+        document.querySelectorAll('.icon-theme-sun').forEach(el => {
+          el.classList.toggle('hidden', !state.darkMode);
+        });
+      }
+
+      function toggleTheme() {
+        state.darkMode = !state.darkMode;
+        try {
+          localStorage.setItem(THEME_PREF_KEY, state.darkMode ? '1' : '0');
+        } catch (e) {}
+        applyThemeUI();
+        playTone('click');
+      }
+
+      function applySoundUI() {
+        document.querySelectorAll('.icon-sound-on').forEach(el => {
+          el.classList.toggle('hidden', !state.soundEnabled);
+        });
+        document.querySelectorAll('.icon-sound-off').forEach(el => {
+          el.classList.toggle('hidden', state.soundEnabled);
+        });
+      }
+
+      function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        try {
+          localStorage.setItem(SOUND_PREF_KEY, state.soundEnabled ? '1' : '0');
+        } catch (e) {}
+        applySoundUI();
+        if (state.soundEnabled) {
+          startAmbientBgm();
+          playTone('click');
+          showToast('サウンド・BGMをオンにしました');
+        } else {
+          stopAmbientBgm();
+          showToast('消音にしました');
+        }
+      }
+
+      function initTitlePreview() {
+        const canvas = document.getElementById('title-preview-canvas');
+        if (!canvas) return;
+        const samples = [
+          { colors: ['#FF9A9E', '#FECFEF', '#A1C4FD'], patternId: 'marble', seed: 777 },
+          { colors: ['#84FAB0', '#8FD3F4'], patternId: 'dots', seed: 321 },
+          { colors: ['#F6D365', '#FDA085', '#FBC2EB'], patternId: 'wave', seed: 555 },
+          { colors: ['#A18CD1', '#FBC2EB'], patternId: 'check', seed: 888 }
+        ];
+        let idx = 0;
+        renderArtToCanvas(canvas, samples[0]);
+        setInterval(() => {
+          if (state.currentScreen !== 'title') return;
+          idx = (idx + 1) % samples.length;
+          renderArtToCanvas(canvas, samples[idx]);
+        }, 3200);
+      }
+
+      // ---------------------------------------------------------
+      // 11. イベントリスナー登録＆初期化
+      // ---------------------------------------------------------
+      function bindEvents() {
+        // 初回ユーザー操作でBGM開始
+        const unlockAudioOnce = () => {
+          if (state.soundEnabled) {
+            startAmbientBgm();
+          }
+          document.removeEventListener('pointerdown', unlockAudioOnce);
+          document.removeEventListener('keydown', unlockAudioOnce);
+        };
+        document.addEventListener('pointerdown', unlockAudioOnce);
+        document.addEventListener('keydown', unlockAudioOnce);
+
+        // タイトル画面ボタン
+        document.getElementById('btn-start-studio')?.addEventListener('click', () => {
+          playTone('click');
+          switchScreen('studio', 'right');
+        });
+
+        document.getElementById('btn-title-collection')?.addEventListener('click', () => {
+          playTone('click');
+          renderCollectionGrid();
+          const modal = document.getElementById('collection-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        });
+
+        document.getElementById('btn-title-theme')?.addEventListener('click', toggleTheme);
+        document.getElementById('btn-title-sound')?.addEventListener('click', toggleSound);
+
+        // アトリエ画面ヘッダー
+        document.getElementById('btn-back-title')?.addEventListener('click', () => {
+          playTone('click');
+          switchScreen('title', 'left');
+        });
+
+        document.getElementById('btn-toggle-theme')?.addEventListener('click', toggleTheme);
+        document.getElementById('btn-toggle-sound')?.addEventListener('click', toggleSound);
+
+        document.getElementById('btn-open-collection')?.addEventListener('click', () => {
+          playTone('click');
+          renderCollectionGrid();
+          const modal = document.getElementById('collection-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        });
+
+        // 生成・戻る・PNG・シェア
+        document.getElementById('btn-generate-all')?.addEventListener('click', () => {
+          playTone('generate');
+          generateNewCombination();
+        });
+
+        document.getElementById('btn-undo-state')?.addEventListener('click', () => {
+          playTone('click');
+          undoLastState();
+        });
+
+        document.getElementById('btn-quick-png')?.addEventListener('click', () => {
+          playTone('click');
+          const canvas = document.getElementById('main-art-canvas');
+          downloadCanvasPng(canvas, `LINK_${Date.now()}.png`);
+          showToast('画像をPNGで保存しました');
+        });
+
+        document.getElementById('btn-quick-share')?.addEventListener('click', () => {
+          playTone('click');
+          const titleVal = document.getElementById('input-art-title')?.value.trim() || '';
+          const memoVal = document.getElementById('input-art-memo')?.value.trim() || '';
+          shareArtRecipe({
+            title: titleVal,
+            memo: memoVal,
+            colorCount: state.colorCount,
+            patternId: state.patternId,
+            colors: state.colors,
+            seed: state.seed
+          });
+        });
+
+        // 共有先一覧モーダルのボタンイベント
+        document.getElementById('btn-close-share')?.addEventListener('click', () => {
+          playTone('click');
+          closeShareModal();
+        });
+
+        document.getElementById('btn-share-x')?.addEventListener('click', () => {
+          playTone('click');
+          const text = encodeURIComponent(`気になる色を探そう。\n『LINK』\n${SHARE_URL}`);
+          window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-share-line')?.addEventListener('click', () => {
+          playTone('click');
+          const text = encodeURIComponent(`気になる色を探そう。\n『LINK』\n${SHARE_URL}`);
+          window.open(`https://line.me/R/msg/text/?${text}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-share-fb')?.addEventListener('click', () => {
+          playTone('click');
+          const url = encodeURIComponent(SHARE_URL);
+          window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-share-native')?.addEventListener('click', () => {
+          playTone('click');
+          triggerNativeOrFallbackShare();
+        });
+
+        document.getElementById('btn-share-copy-text')?.addEventListener('click', () => {
+          playTone('click');
+          const shareText = `気になる色を探そう。\n『LINK』\n${SHARE_URL}`;
+          copyTextFallback(shareText);
+          showToast('共有文をコピーしました');
+        });
+
+        document.getElementById('btn-share-download-img')?.addEventListener('click', () => {
+          const item = state.sharingItem;
+          if (!item) return;
+          playTone('click');
+          const shareCanvas = createShareImageCanvas(item);
+          const safeName = (item.title && item.title.trim() ? item.title.trim() : 'LINK').replace(/\s+/g, '_');
+          downloadCanvasPng(shareCanvas, `${safeName}.png`);
+          showToast('タイトル入り画像を保存しました');
+        });
+
+        // 色数変更（増やした時は左端の色を保持して右側に追加）
+        document.getElementById('select-color-count')?.addEventListener('change', (e) => {
+          const nextCount = Math.max(1, Math.min(3, Number(e.target.value)));
+          if (nextCount === state.colorCount) return;
+          pushHistory();
+          if (nextCount > state.colors.length) {
+            while (state.colors.length < nextCount) {
+              state.colors.push(generateSingleDistinctColor(state.colors));
+            }
+          } else {
+            state.colors = state.colors.slice(0, nextCount);
+          }
+          state.colorCount = nextCount;
+          playTone('click');
+          updateStudioUI();
+        });
+
+        // お気に入りカラープルダウントグル
+        const favToggleBtn = document.getElementById('btn-fav-colors-toggle');
+        const favDropdown = document.getElementById('fav-colors-dropdown');
+        favToggleBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTone('click');
+          state.selectedFavHex = null;
+          renderFavoriteColorsDropdown();
+          favDropdown?.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (favDropdown && !favDropdown.classList.contains('hidden')) {
+            if (!favDropdown.contains(e.target) && !favToggleBtn?.contains(e.target)) {
+              favDropdown.classList.add('hidden');
+              state.selectedFavHex = null;
+            }
+          }
+        });
+
+        // グラデーション有無切替
+        document.getElementById('select-grad-mode')?.addEventListener('change', (e) => {
+          const nextGrad = e.target.value === 'grad';
+          if (nextGrad === state.hasGradient) return;
+          pushHistory();
+          state.hasGradient = nextGrad;
+          const currentPat = PATTERNS.find(p => p.id === state.patternId);
+          if (!currentPat || currentPat.isGradient !== state.hasGradient) {
+            const candidates = PATTERNS.filter(p => p.isGradient === state.hasGradient);
+            const matching = currentPat ? candidates.find(p => p.short === currentPat.short) : null;
+            state.patternId = (matching || candidates[0]).id;
+          }
+          playTone('click');
+          updateStudioUI();
+        });
+
+        // パターン変更
+        document.getElementById('select-pattern')?.addEventListener('change', (e) => {
+          if (e.target.value === state.patternId) return;
+          pushHistory();
+          state.patternId = e.target.value;
+          playTone('click');
+          updateStudioUI();
+        });
+
+        // 個別固定トグル
+        document.querySelectorAll('.lock-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.target;
+            if (!target || !(target in state.locks)) return;
+            state.locks[target] = !state.locks[target];
+            playTone('click');
+            updateStudioUI();
+          });
+        });
+
+        // アーカイブに保存
+        document.getElementById('btn-save-collection')?.addEventListener('click', () => {
+          saveCurrentToCollection();
+        });
+
+        // アーカイブモーダル閉じる
+        document.getElementById('btn-close-collection')?.addEventListener('click', () => {
+          playTone('click');
+          const modal = document.getElementById('collection-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+
+        // 検索・フィルター
+        document.getElementById('search-collection')?.addEventListener('input', renderCollectionGrid);
+        document.getElementById('filter-color-count')?.addEventListener('change', renderCollectionGrid);
+
+        // スマホでタイトル・メモ入力時にキーボード表示領域へ自動調整＆色プレビュー表示
+        const floatingPreview = document.getElementById('mobile-floating-preview');
+        const handleInputFocus = (e) => {
+          const target = e.target;
+          if (!target) return;
+          const isMobileWidth = window.innerWidth < 1024;
+          if (isMobileWidth && floatingPreview && state.currentScreen === 'studio') {
+            const detOpen = !document.getElementById('detail-modal')?.classList.contains('hidden');
+            if (!detOpen) {
+              updateMobileFloatingPreview();
+              floatingPreview.classList.remove('hidden');
+              floatingPreview.classList.add('flex');
+            }
+          }
+          setTimeout(() => {
+            try {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (err) {}
+          }, 280);
+        };
+
+        const handleInputBlur = () => {
+          setTimeout(() => {
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+              floatingPreview?.classList.add('hidden');
+              floatingPreview?.classList.remove('flex');
+            }
+          }, 120);
+        };
+
+        ['input-art-title', 'input-art-memo', 'detail-edit-title', 'detail-edit-memo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('focus', handleInputFocus);
+            el.addEventListener('blur', handleInputBlur);
+          }
+        });
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', () => {
+            if (!floatingPreview) return;
+            floatingPreview.style.top = `${Math.max(8, window.visualViewport.offsetTop + 8)}px`;
+          });
+        }
+
+        // 詳細・編集モーダル操作
+        document.getElementById('btn-close-detail')?.addEventListener('click', () => {
+          playTone('click');
+          closeDetailModal();
+        });
+
+        document.getElementById('btn-detail-update')?.addEventListener('click', () => {
+          const item = state.collection.find(i => i.id === state.editingItemId);
+          if (!item) return;
+          const newTitle = (document.getElementById('detail-edit-title')?.value || '').trim() || '無題';
+          const newMemo = (document.getElementById('detail-edit-memo')?.value || '').trim();
+          item.title = newTitle;
+          item.memo = newMemo;
+          saveCollectionToStorage();
+          renderCollectionGrid();
+          playTone('save');
+          showToast('タイトルとメモを更新しました');
+        });
+
+        document.getElementById('btn-detail-load')?.addEventListener('click', () => {
+          const item = state.collection.find(i => i.id === state.editingItemId);
+          if (!item) return;
+          pushHistory();
+          state.colorCount = item.colorCount;
+          state.hasGradient = typeof item.hasGradient === 'boolean'
+            ? item.hasGradient
+            : (PATTERNS.find(p => p.id === item.patternId)?.isGradient ?? true);
+          state.patternId = item.patternId;
+          state.colors = [...item.colors];
+          state.seed = item.seed || 12345;
+          closeDetailModal();
+          const colModal = document.getElementById('collection-modal');
+          if (colModal) {
+            colModal.classList.add('hidden');
+            colModal.classList.remove('flex');
+          }
+          switchScreen('studio', 'right');
+          playTone('click');
+          showToast(`「${item.title}」をアトリエに取り出しました`);
+        });
+
+        document.getElementById('btn-detail-export-png')?.addEventListener('click', () => {
+          const item = state.collection.find(i => i.id === state.editingItemId);
+          if (!item) return;
+          playTone('click');
+          exportRecipeCardPng(item);
+        });
+
+        document.getElementById('btn-detail-share')?.addEventListener('click', () => {
+          const item = state.collection.find(i => i.id === state.editingItemId);
+          if (!item) return;
+          playTone('click');
+          shareArtRecipe(item);
+        });
+
+        document.getElementById('btn-detail-delete')?.addEventListener('click', () => {
+          if (!state.editingItemId) return;
+          state.collection = state.collection.filter(i => i.id !== state.editingItemId);
+          saveCollectionToStorage();
+          closeDetailModal();
+          renderCollectionGrid();
+          playTone('click');
+          showToast('アーカイブから削除しました');
+        });
+
+        // スペースキーでランダム生成（入力欄フォーカス時を除く）
+        document.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' && state.currentScreen === 'studio') {
+            const tag = document.activeElement?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            const colOpen = !document.getElementById('collection-modal')?.classList.contains('hidden');
+            const detOpen = !document.getElementById('detail-modal')?.classList.contains('hidden');
+            if (colOpen || detOpen) return;
+            e.preventDefault();
+            playTone('generate');
+            generateNewCombination();
+          }
+        });
+      }
+
+      function init() {
+        try {
+          state.darkMode = localStorage.getItem(THEME_PREF_KEY) === '1';
+          const savedSound = localStorage.getItem(SOUND_PREF_KEY);
+          state.soundEnabled = savedSound === null ? true : savedSound === '1';
+        } catch (e) {}
+
+        applyThemeUI();
+        applySoundUI();
+        applyDynamicOgpMeta();
+        loadCollectionFromStorage();
+        loadFavoriteColorsFromStorage();
+        bindEvents();
+        initTitlePreview();
+        updateStudioUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      window.addEventListener('beforeunload', () => {
+        saveCollectionToStorage();
+        saveFavoriteColorsToStorage();
+      });
+    })();
+  </script>
+</body>
+</html>
